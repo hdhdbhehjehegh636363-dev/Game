@@ -5,69 +5,67 @@
 <title>أسئلة وعقاب</title>
 <meta name="claude:search" content="لعبة جماعية للأصحاب على موبايل واحد: كل لاعب يختار سؤال أو عقاب ويطلع له كارت عشوائي. تشبه لعبة صراحة أو جرأة (Truth or Dare). فيها مستويين: خفيف ونار، وعداد عقابات لكل لاعب.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700&family=Lalezar&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;700;800&family=Rakkas&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#F1EDFF;--ink:#1B1640;--card:#FFFFFF;--mute:#6B6590;--q:#18B58E;--p:#FF5A5F;--sun:#FFC933;--line:#D9D2F5;
+:root{--bg:#12705A;--ink:#14100C;--paper:#FFF4F0;--on:#FFF4F0;--q:#6B2D8C;--p:#C92A55;--sun:#FF9EBB;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#150F33;--ink:#F3F0FF;--card:#241C52;--mute:#A9A0D8;--q:#3DDBB0;--p:#FF7A7E;--sun:#FFD23F;--line:#3A2F7A}}
-:root[data-theme="dark"]{--bg:#150F33;--ink:#F3F0FF;--card:#241C52;--mute:#A9A0D8;--q:#3DDBB0;--p:#FF7A7E;--sun:#FFD23F;--line:#3A2F7A}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0A3D32;--q:#8B3FB5}}
+:root[data-theme="dark"]{--bg:#0A3D32;--q:#8B3FB5}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:Cairo,system-ui,sans-serif;font-size:17px;min-height:100vh}
-main{max-width:480px;margin:0 auto;padding:20px 18px 40px}
-h1,h2{font-family:Lalezar,Cairo,sans-serif;font-weight:400;margin:0}
-h1{font-size:46px;line-height:1.1;margin-top:8px}
-h2{font-size:30px}
-p{margin:6px 0 0;color:var(--mute)}
+body{margin:0;background:var(--bg);color:var(--on);font-family:"Baloo Bhaijaan 2",system-ui,sans-serif;font-size:18px;min-height:100vh}
+main{max-width:480px;margin:0 auto;padding:22px 18px 40px}
+h1,h2{font-family:Rakkas,serif;font-weight:400;margin:0;color:var(--ink);background:var(--sun);border:4px solid var(--ink);box-shadow:-6px 6px 0 var(--ink)}
+h1{font-size:54px;line-height:1.3;text-align:center;padding:14px 8px;transform:rotate(-2deg);outline:4px solid var(--paper);outline-offset:-12px}
+h2{font-size:24px;padding:2px 14px;transform:rotate(-2deg)}
+p{margin:18px 0 0;font-weight:700;text-align:center}
 .row{display:flex;gap:10px}
-input[type=text]{flex:1;min-width:0;font:inherit;padding:13px 14px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
-input:focus-visible,button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
-button{font:inherit;font-weight:700;border:0;border-radius:14px;padding:13px 18px;cursor:pointer;color:#1B1640;background:var(--sun)}
-button:active{transform:scale(.97)}
-button.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
-button:disabled{opacity:.4}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
-.chip{background:var(--card);border:2px solid var(--line);border-radius:99px;padding:6px 8px 6px 14px;display:flex;gap:8px;align-items:center}
-.chip b{background:var(--p);color:#fff;border-radius:99px;min-width:24px;text-align:center;font-size:14px;padding:1px 7px}
-.chip i{font-style:normal;cursor:pointer;color:var(--mute);padding:0 4px}
-.seg{display:flex;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:4px;margin:14px 0}
-.seg button{flex:1;background:transparent;color:var(--mute);padding:10px}
-.seg button.on{background:var(--ink);color:var(--bg)}
-.big{width:100%;font-size:20px;padding:16px;margin-top:8px}
-.who{margin:22px 0 6px;color:var(--mute)}
-.name{font-family:Lalezar,Cairo,sans-serif;font-size:56px;line-height:1.1}
-.pick{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}
-.pick button{padding:34px 8px;font-family:Lalezar,Cairo,sans-serif;font-weight:400;font-size:34px;color:#fff;border-radius:22px}
-.pick .q{background:var(--q);color:#0E2B25}
-.pick .p{background:var(--p)}
-.rand{width:100%;margin-top:12px}
-.play{margin-top:20px;border-radius:26px;padding:28px 22px 24px;color:#fff;animation:pop .28s ease-out}
-.play.q{background:var(--q);color:#0E2B25}
-.play.p{background:var(--p)}
-.tag{font-weight:700;opacity:.85}
-.txt{font-family:Lalezar,Cairo,sans-serif;font-size:32px;line-height:1.35;margin:10px 0 24px}
-.acts{display:grid;gap:10px}
-.acts button{background:#fff;color:#1B1640}
-.acts .s{background:transparent;color:inherit;border:2px solid currentColor}
-.top{display:flex;justify-content:space-between;align-items:center}
-.top button{padding:8px 14px;font-size:15px}
-@keyframes pop{from{transform:scale(.94) rotate(-1deg);opacity:0}to{transform:none;opacity:1}}
+input[type=text]{flex:1;min-width:0;font:inherit;padding:12px 14px;border:4px solid var(--ink);border-radius:0;background:var(--paper);color:var(--ink)}
+button{font:inherit;font-weight:800;border:4px solid var(--ink);border-radius:0;padding:10px 18px;cursor:pointer;color:var(--ink);background:var(--sun);box-shadow:-5px 5px 0 var(--ink)}
+input:focus-visible,button:focus-visible{outline:4px dashed var(--paper);outline-offset:4px}
+button:active{transform:translate(-4px,4px);box-shadow:-1px 1px 0 var(--ink)}
+button.ghost{background:var(--paper)}
+button:disabled{opacity:.5;cursor:default}
+.chips{display:flex;flex-wrap:wrap;gap:12px;margin:20px 0}
+.chip{background:var(--paper);color:var(--ink);border:3px dashed var(--ink);padding:4px 12px;display:flex;gap:8px;align-items:center;font-weight:700;transform:rotate(-2deg)}
+.chip:nth-child(even){transform:rotate(2deg)}
+.chip b{background:var(--ink);color:var(--sun);border-radius:50%;width:28px;height:28px;text-align:center;font-size:15px}
+.chip i{font-style:normal;cursor:pointer;padding:0 4px}
+.seg{display:flex;justify-content:center;gap:18px;margin:22px 0}
+.seg button{flex:1;background:var(--paper)}
+.seg button.on{background:var(--ink);color:var(--sun);transform:rotate(-3deg)}
+.big{width:100%;font-family:Rakkas,serif;font-weight:400;font-size:30px}
+.who{margin:28px 0 0;text-align:center;font-weight:700}
+.name{font-family:Rakkas,serif;font-size:64px;line-height:1.4;text-align:center;color:var(--sun);text-shadow:-4px 4px 0 var(--ink)}
+.pick{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:18px 4px 26px}
+.pick button{aspect-ratio:1;border-radius:50%;font-family:Rakkas,serif;font-weight:400;font-size:40px;color:var(--paper);outline:4px dotted var(--paper);outline-offset:-14px}
+.pick .q{background:var(--q);transform:rotate(-6deg)}
+.pick .p{background:var(--ink);color:var(--sun);transform:rotate(6deg)}
+.rand{width:100%}
+.play{margin-top:16px;border:5px solid var(--ink);outline:4px solid var(--ink);outline-offset:6px;padding:22px 18px;background:var(--paper);color:var(--ink);text-align:center;animation:flip .4s ease-out}
+.tag{display:inline-block;font-family:Rakkas,serif;font-size:28px;padding:0 24px;color:var(--paper);background:var(--q);border:3px solid var(--ink)}
+.play.p .tag{background:var(--p)}
+.txt{font-size:29px;font-weight:800;line-height:1.55;margin:18px 0 24px}
+.acts{display:grid;gap:14px}
+.acts .s{background:var(--paper)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.top button{font-size:15px;padding:6px 14px}
+@keyframes flip{from{transform:perspective(700px) rotateY(90deg)}to{transform:none}}
 @media (prefers-reduced-motion:reduce){.play{animation:none}}
-.hide{display:none}
 </style>
 </head>
 <body>
 <main id="app"></main>
 <script>
-var Q1=["إيه أكتر موقف محرج حصلك قدام الناس؟","مين أكتر حد في القعدة دي بتثق فيه؟ وليه؟","آخر مرة كدبت فيها كانت على إيه؟","إيه أغرب أكلة بتحبها؟","لو هتسافر بكرة، رايح فين؟","إيه أكتر حاجة بتخليك تضحك مهما كان؟","مين أكتر واحد فينا بيتأخر على المواعيد؟","إيه أسوأ هدية جاتلك في حياتك؟","اعترف بعادة وحشة عندك.","لو معاك مليون جنيه النهارده، هتعمل بيهم إيه؟","إيه أول حاجة بتبصلها في الشخص اللي بتقابله؟","مين أكتر واحد فينا هيبقى مشهور؟","إيه الأغنية اللي بتسمعها في السر وبتتكسف منها؟","آخر حاجة بحثت عنها على جوجل؟","إيه الموهبة الخفية اللي عندك؟","لو تقدر تقرا أفكار شخص واحد ليوم واحد، مين وليه؟","إيه الحاجة اللي عملتها وفضلت تفتكرها وتتكسف كل ما تيجي في بالك؟","لو هتعيش يوم واحد بهوية حد من الموجودين، مين؟","إيه أغرب حلم شفته وفاكره لحد دلوقتي؟","إيه الشغلانة اللي عمرك ما كنت هتشتغلها حتى لو دفعوا فيها كتير؟","إيه أكتر كدبة صغيرة بتقولها كل يوم؟"];
-var Q2=["مين الشخص اللي كنت بتتمنى تتصل بيه آخر أسبوع وماعملتهاش؟","إيه أكتر سر بتخبيه عن أهلك وتقدر تقوله دلوقتي؟","مين فينا ممكن تعمل معاه مشروع، ومين لأ؟ وليه؟","إيه أكبر غلطة ندمت عليها؟","لو تقدر تغير حاجة واحدة في شخصيتك، إيه هي؟","قول حاجة حلوة وحاجة مزعجة عن كل واحد قاعد هنا.","مين أكتر شخص غيران منه؟","اعترف: إيه أكتر حاجة بتتصنع فيها قدام الناس؟","إيه آخر مرة عيطت فيها وليه؟","لو هتختار واحد من الشلة يسافر معاك لوحدكم، مين؟","مين في الشلة شايف إنه أكتر واحد بيخبي حاجة عننا؟","إيه أكتر حاجة قلتها وانت متضايق وندمت عليها بعدين؟","لو هتمسح موقف واحد من ذاكرة الشلة كلها، هيبقى إيه؟","مين فينا أكتر واحد قلبه ضعيف قدام حد يعجبه؟","قول أكتر حاجة قلتها عن حد من وراه وهو في الأوضة دي.","آخر مرة اتحرجت فيها لدرجة إنك عايز الأرض تنشق وتبلعك، كانت إزاي؟","لو كل واحد فينا هيكتب سر على ورقة، إنت هتكتب إيه؟","مين أكتر حد فينا شايف إنه بيمثل قدام الناس؟","إيه الشيء اللي لو الشلة عرفته عنك هتتصدم؟","لو هتقول لحد من الموجودين حاجة كنت ساكت عنها من زمان، هتقول إيه ولمين؟","إيه أكتر رسالة كتبتها وبعتها بالغلط للشخص الغلط؟","مين فينا أنت متأكد إنه هيسيبك وقت الزنقة، ومين مش هيسيبك؟"];
-var P1=["قلّد صوت واحد من الموجودين لحد ما حد يعرفه.","غنّي أول بيت تفتكره بصوت عالي.","اتكلم بلهجة غريبة لحد دورك الجاي.","اعمل 10 ضغط دلوقتي.","ارقص من غير موسيقى لمدة 30 ثانية.","احكي نكتة، ولو محدش ضحك تاخد عقاب تاني.","اتكلم وانت ماسك مناخيرك لمدة دقيقتين.","ابعت للشخص اللي بعده في الدور رسالة مدح.","اعمل أحسن وش مضحك عندك وخلي حد يصوره.","امشي زي البطريق لحد آخر الأوضة وارجع.","اقعد على الأرض لحد دورك الجاي.","اشرب كوباية ماية من غير ما تستخدم إيديك.","قول اسمك بالعكس 3 مرات بسرعة.","مثّل مشهد درامي بتاع مسلسل قديم.","خلّي الشلة تختار لك لقب مضحك وتتنادى بيه لحد آخر اللعبة."];
-var P2=["افتح آخر محادثة عندك واقرا أول رسالة بصوت عالي.","ابعت إيموجي قلب لآخر شخص كلمته وماتشرحش.","خلّي حد يبعت أي ستيكر من موبايلك لأي حد يختاره.","اعمل بروفايل مشهور بتاع تيك توك لمدة دقيقة.","اتصل بحد من أهلك وقوله «بحبك» من غير مقدمات.","غيّر صورة البروفايل لصورة تختارها الشلة لمدة ساعة.","اعمل مكالمة صوتية وانت بتتكلم بصوت مقلوب.","اتحدى أي واحد في مسابقة ضحك، اللي يضحك الأول يخسر.","اطلب من الشلة تنكيت عليك دقيقة كاملة من غير ما تضحك.","انشر ستوري مضحك تختاره الشلة.","خلّي الشلة تكتب لك جملة وتبعتها لآخر شخص كلمته من غير ما تقرا الرد قدامهم.","قول سر صغير عن نفسك محدش في الأوضة يعرفه.","اتكلم 30 ثانية عن أي حاجة تختارها الشلة من غير ما تسكت.","خلّي الشلة تغيّر اسمك في الجروب لاسم مضحك لحد آخر اللعبة.","سجّل فويس بتقول فيه خبر عاجل مضحك وابعته لأي حد تختاره الشلة.","اعمل إعلان تجاري لأي حاجة موجودة قدامك كأنك بتبيعها.","اتصل بصاحب لك وقوله إنك كسبت جايزة ومتقولش إيه هي.","اقعد في حضن كرسي وكمّل اللعب كده دورين.","قول 5 صفات حلوة في الشخص اللي على يمينك من غير ما تفكر.","اعمل مقابلة تلفزيونية مع واحد من الشلة كأنك مذيع مشهور.","قلّد مشية ومعاملة حد مشهور والشلة تخمّن مين.","اتحدى حد في لعبة حجر ورقة مقص، اللي يخسر ينفّذ عقاب تاني.","اتكلم زي الروبوت لحد دورك الجاي.","احكي آخر فضيحة حصلت لك بالتفصيل وبحماس.","دوّر في موبايلك على أغرب صورة عندك وورّيها للشلة."];
+var Q1=["إيه أكتر موقف محرج حصلك قدام الناس؟","مين أكتر حد في القعدة دي بتثق فيه؟ وليه؟","آخر مرة كدبت فيها كانت على إيه؟","إيه أغرب أكلة بتحبها؟","لو هتسافر بكرة، رايح فين؟","إيه أكتر حاجة بتخليك تضحك مهما كان؟","مين أكتر واحد فينا بيتأخر على المواعيد؟","إيه أسوأ هدية جاتلك في حياتك؟","اعترف بعادة وحشة عندك.","لو معاك مليون جنيه النهارده، هتعمل بيهم إيه؟","إيه أول حاجة بتبصلها في الشخص اللي بتقابله؟","مين أكتر واحد فينا هيبقى مشهور؟","إيه الأغنية اللي بتسمعها في السر وبتتكسف منها؟","آخر حاجة بحثت عنها على جوجل؟","إيه الموهبة الخفية اللي عندك؟","لو تقدر تقرا أفكار شخص واحد ليوم واحد، مين وليه؟","إيه الحاجة اللي عملتها وفضلت تفتكرها وتتكسف كل ما تيجي في بالك؟","لو هتعيش يوم واحد بهوية حد من الموجودين، مين؟","إيه أغرب حلم شفته وفاكره لحد دلوقتي؟","إيه الشغلانة اللي عمرك ما كنت هتشتغلها حتى لو دفعوا فيها كتير؟","إيه أكتر كدبة صغيرة بتقولها كل يوم؟","إيه أكتر أكلة مابتحبهاش خالص؟","مين أكتر واحد فينا دمه خفيف؟","إيه أول حاجة بتعملها لما تصحى؟","إيه فيلمك المفضل اللي ماتزهقش منه؟","لو هتبقى حيوان ليوم، هتختار إيه؟","إيه أحلى ذكرى من أيام المدرسة؟","مين أكتر واحد فينا بينام كتير؟","إيه الدلع اللي كانوا بينادوك بيه وانت صغير؟","لو عندك قوة خارقة واحدة، هتبقى إيه؟","إيه أكتر تطبيق بتضيع عليه وقتك؟","نفسك تتعلم إيه ومالحقتش؟","إيه أحسن مكان اتفسحت فيه؟","مين أكتر واحد فينا بينسى؟","إيه أغرب حاجة بتخاف منها؟","لو هتفتح مشروع بكرة، هيبقى إيه؟","إيه الأكلة اللي بتعرف تعملها بجد؟","شاي ولا قهوة؟ ودافع عن اختيارك.","إيه كان حلمك تطلع إيه وانت صغير؟","مين أكتر واحد فينا بيصرف فلوسه بسرعة؟","إيه أكتر كلمة بتكررها في كلامك؟","لو هتغير اسمك، هتختار إيه؟","إيه أكتر حاجة بتعصبك في المواصلات؟","صيف ولا شتا؟ وليه؟","مين أكتر واحد فينا ينفع ممثل كوميدي؟","إيه أغرب حاجة اشتريتها وماستخدمتهاش؟","لو كسبت رحلة لفردين، هتاخد مين؟","إيه المسلسل اللي شفته أكتر من مرة؟","إيه أحلى كلمة حلوة اتقالتلك؟","مين أكتر واحد فينا يعرف يطبخ؟"];
+var Q2=["مين الشخص اللي كنت بتتمنى تتصل بيه آخر أسبوع وماعملتهاش؟","إيه أكتر سر بتخبيه عن أهلك وتقدر تقوله دلوقتي؟","مين فينا ممكن تعمل معاه مشروع، ومين لأ؟ وليه؟","إيه أكبر غلطة ندمت عليها؟","لو تقدر تغير حاجة واحدة في شخصيتك، إيه هي؟","قول حاجة حلوة وحاجة مزعجة عن كل واحد قاعد هنا.","مين أكتر شخص غيران منه؟","اعترف: إيه أكتر حاجة بتتصنع فيها قدام الناس؟","إيه آخر مرة عيطت فيها وليه؟","لو هتختار واحد من الشلة يسافر معاك لوحدكم، مين؟","مين في الشلة شايف إنه أكتر واحد بيخبي حاجة عننا؟","إيه أكتر حاجة قلتها وانت متضايق وندمت عليها بعدين؟","لو هتمسح موقف واحد من ذاكرة الشلة كلها، هيبقى إيه؟","مين فينا أكتر واحد قلبه ضعيف قدام حد يعجبه؟","قول أكتر حاجة قلتها عن حد من وراه وهو في الأوضة دي.","آخر مرة اتحرجت فيها لدرجة إنك عايز الأرض تنشق وتبلعك، كانت إزاي؟","لو كل واحد فينا هيكتب سر على ورقة، إنت هتكتب إيه؟","مين أكتر حد فينا شايف إنه بيمثل قدام الناس؟","إيه الشيء اللي لو الشلة عرفته عنك هتتصدم؟","لو هتقول لحد من الموجودين حاجة كنت ساكت عنها من زمان، هتقول إيه ولمين؟","إيه أكتر رسالة كتبتها وبعتها بالغلط للشخص الغلط؟","مين فينا أنت متأكد إنه هيسيبك وقت الزنقة، ومين مش هيسيبك؟","إيه أكتر حاجة بتغير منها ومش بتعترف؟","مين فينا زعلت منه وماقلتلوش؟","إيه أكتر وعد ماوفتش بيه؟","آخر مرة عملت نفسك مش شايف رسالة كانت من مين؟","إيه أكتر حكم غلط أخدته على حد من الشلة أول ما عرفته؟","مين فينا أكتر واحد بيحب يبقى مركز الاهتمام؟","إيه أكتر حاجة بتخاف تحصل في مستقبلك؟","لو هترتب اتنين من الشلة حسب مين بيكتم السر، مين الأول؟","إيه أكتر مرة اتظاهرت إنك مبسوط وانت مش مبسوط؟","مين في القعدة محتاج يسمع منك كلمة شكر؟ قولها.","إيه العيب اللي الناس بتقوله عليك وانت عارف إنه صح؟","هل عمرك اتهربت من خروجة مع الشلة بحجة كاذبة؟ كانت إيه؟","مين فينا رأيه بيأثر فيك أكتر؟","إيه أكتر قرار أخدته عشان ترضي الناس؟","مين أكتر واحد فينا عنيد؟ واحكي موقف.","إيه أكتر حاجة نفسك الشلة تبطلها معاك؟","آخر مرة طلعت غلطان وكابرت كانت إمتى؟","لو هتبدل حياتك مع حد هنا، مين وليه؟","إيه أكتر صفة مش بتستحملها في حد من الموجودين؟","هل فتشت في موبايل حد قبل كده؟ احكي.","إيه أكتر حاجة صرفت عليها فلوس وخبيت تمنها؟","مين فينا بتكلمه أقل من الأول؟ وليه؟","إيه أكتر كلمة وجعتك ولسه فاكرها؟","لو عندك فرصة تعتذر لحد، هيبقى مين؟","إيه الحاجة اللي بتعملها لوحدك ومستحيل تعملها قدامنا؟","مين أكتر واحد فينا شايف إنه هينجح، وليه؟","إيه أكتر مرة حسيت فيها إن الشلة نسيتك؟","إيه أول انطباع أخدته عن اللي على شمالك؟"];
+var P1=["قلّد صوت واحد من الموجودين لحد ما حد يعرفه.","غنّي أول بيت تفتكره بصوت عالي.","اتكلم بلهجة غريبة لحد دورك الجاي.","اعمل 10 ضغط دلوقتي.","ارقص من غير موسيقى لمدة 30 ثانية.","احكي نكتة، ولو محدش ضحك تاخد عقاب تاني.","اتكلم وانت ماسك مناخيرك لمدة دقيقتين.","ابعت للشخص اللي بعده في الدور رسالة مدح.","اعمل أحسن وش مضحك عندك وخلي حد يصوره.","امشي زي البطريق لحد آخر الأوضة وارجع.","اقعد على الأرض لحد دورك الجاي.","اشرب كوباية ماية من غير ما تستخدم إيديك.","قول اسمك بالعكس 3 مرات بسرعة.","مثّل مشهد درامي بتاع مسلسل قديم.","خلّي الشلة تختار لك لقب مضحك وتتنادى بيه لحد آخر اللعبة.","قلّد صوت قطة زعلانة.","قول «خيط حرير على حيط خليل» 5 مرات بسرعة.","اقف على رجل واحدة لحد ما تعد 30.","اعمل نفسك مذيع نشرة جوية.","عد من 20 لـ 1 بسرعة.","ارسم وش اللي جنبك في الهوا بصباعك.","قول 10 أسماء أكلات في 15 ثانية.","اضحك ضحكة شريرة.","اعمل صوت 3 حيوانات ورا بعض.","اتكلم بالفصحى لحد دورك الجاي.","مثّل إنك بتسوق توكتوك في زحمة.","قلّد بياع في السوق.","اعمل 10 قفزات.","قول جملة من غير ما تقفل شفايفك.","غنّي أي إعلان تفتكره.","امشي كأنك عارض أزياء.","مثّل إنك لسه صاحي من النوم.","المس صوابع رجلك 10 مرات.","قول الحروف الأبجدية من الآخر لحد حرف الصاد.","اعمل نفسك تمثال لمدة 30 ثانية.","احكي يومك كأنه فيلم أكشن.","قول تلات حاجات حلوة عن نفسك بثقة.","مثّل اسم فيلم من غير كلام والشلة تخمّن.","اتكلم بالراحة جدا كأنك تصوير بطيء لحد دورك الجاي.","صقّف ورا ضهرك 10 مرات.","اعمل صوت موبايل بيرن.","قلّد مدرس بيشرح لفصل دوشة.","غمض عينك وشاور على كل واحد بمكانه.","اعمل رقصة النصر.","قول نكتة بايخة بمنتهى الجدية.","اتكلم من غير حرف الميم لمدة 30 ثانية.","سلّم على كل واحد كأنك راجع من سفر.","اعمل نفسك بتعلّق على ماتش.","وازن كتاب على راسك وامشي 5 خطوات.","قول شعار مضحك للشلة."];
+var P2=["افتح آخر محادثة عندك واقرا أول رسالة بصوت عالي.","ابعت إيموجي قلب لآخر شخص كلمته وماتشرحش.","خلّي حد يبعت أي ستيكر من موبايلك لأي حد يختاره.","اعمل بروفايل مشهور بتاع تيك توك لمدة دقيقة.","اتصل بحد من أهلك وقوله «بحبك» من غير مقدمات.","غيّر صورة البروفايل لصورة تختارها الشلة لمدة ساعة.","اعمل مكالمة صوتية وانت بتتكلم بصوت مقلوب.","اتحدى أي واحد في مسابقة ضحك، اللي يضحك الأول يخسر.","اطلب من الشلة تنكيت عليك دقيقة كاملة من غير ما تضحك.","انشر ستوري مضحك تختاره الشلة.","خلّي الشلة تكتب لك جملة وتبعتها لآخر شخص كلمته من غير ما تقرا الرد قدامهم.","قول سر صغير عن نفسك محدش في الأوضة يعرفه.","اتكلم 30 ثانية عن أي حاجة تختارها الشلة من غير ما تسكت.","خلّي الشلة تغيّر اسمك في الجروب لاسم مضحك لحد آخر اللعبة.","سجّل فويس بتقول فيه خبر عاجل مضحك وابعته لأي حد تختاره الشلة.","اعمل إعلان تجاري لأي حاجة موجودة قدامك كأنك بتبيعها.","اتصل بصاحب لك وقوله إنك كسبت جايزة ومتقولش إيه هي.","اقعد في حضن كرسي وكمّل اللعب كده دورين.","قول 5 صفات حلوة في الشخص اللي على يمينك من غير ما تفكر.","اعمل مقابلة تلفزيونية مع واحد من الشلة كأنك مذيع مشهور.","قلّد مشية ومعاملة حد مشهور والشلة تخمّن مين.","اتحدى حد في لعبة حجر ورقة مقص، اللي يخسر ينفّذ عقاب تاني.","اتكلم زي الروبوت لحد دورك الجاي.","احكي آخر فضيحة حصلت لك بالتفصيل وبحماس.","دوّر في موبايلك على أغرب صورة عندك وورّيها للشلة.","ورّي الشلة آخر 3 صور في موبايلك بعد ما تبص عليهم الأول.","اقرا آخر حاجة بحثت عنها بصوت عالي.","قول ترتيبك للموجودين حسب خفة الدم.","ابعت لصاحب قديم «وحشتني» ووري الشلة إنك بعتها.","اعمل إعلان جواز لنفسك قدام الشلة.","خلّي الشلة تختار أغنية وغنيها بإحساس.","قلّد كل واحد في الشلة بحركة واحدة.","ورّيهم وقت استخدامك للموبايل النهارده.","اعمل خطبة دقيقة عن أهمية الفول.","ابعت في جروب العيلة «عندي خبر مهم» واستنى دقيقتين.","خلّي اللي على يمينك يسرّحلك شعرك على مزاجه.","اعترف بأكتر أغنية محرجة عندك وشغلها.","اتكلم كأنك مدير بيرفد موظف.","مثّل إنك بتتقدم لشغلانة والشلة تسألك.","خلّي الشلة تختارلك بوز وتتصور بيه.","اقرا آخر رسالة وصلتك بصوت مذيع نشرة، بعد ما تتأكد إنها مش خاصة.","اعتذر لكرسي في الأوضة بمنتهى التأثر.","ارقص 30 ثانية على أغنية تختارها الشلة.","قول عيب واحد فيك بصوت عالي وبفخر.","اتصل بصاحب وغنيله عيد ميلاد سعيد من غير مناسبة.","خلّي الشلة تسألك 5 أسئلة وجاوب كلهم بـ«أكيد».","اعمل بث مباشر وهمي ورد على تعليقات الشلة.","مدح اللي قصادك دقيقة من غير ما تقف.","قلّد نفسك وانت متعصب.","اعمل صوت المنبه كل ما حد يقول اسمك لحد دورك الجاي."];
 var S={players:[],lvl:0,i:0,screen:"setup",card:null,used:{}};
 var app=document.getElementById("app");
 function esc(s){return s.replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
-function pool(kind){var a=kind=="q"?(S.lvl?Q1.concat(Q2):Q1):(S.lvl?P1.concat(P2):P1);return a}
-function draw(kind){var a=pool(kind),u=S.used[kind]=S.used[kind]||[];if(u.length>=a.length)u.length=0;var k;do{k=Math.floor(Math.random()*a.length)}while(u.indexOf(k)>-1);u.push(k);return a[k]}
+function pool(kind){var a=kind=="q"?(S.lvl?Q2:Q1):(S.lvl?P2:P1);return a}
+function draw(kind){var a=pool(kind),u=S.used[kind+S.lvl]=S.used[kind+S.lvl]||[];if(u.length>=a.length)u.length=0;var k;do{k=Math.floor(Math.random()*a.length)}while(u.indexOf(k)>-1);u.push(k);return a[k]}
 function setup(){
  var chips=S.players.map(function(p,n){return'<span class="chip">'+esc(p.n)+'<i data-del="'+n+'" aria-label="شيل">✕</i></span>'}).join("");
  app.innerHTML='<h1>أسئلة وعقاب</h1><p>موبايل واحد بيلف على الشلة. اللي عليه الدور يختار: سؤال ولا عقاب؟</p>'+
